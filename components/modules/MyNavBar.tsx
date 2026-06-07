@@ -1,17 +1,22 @@
-import Link from 'next/link'
+import Link from 'next/link';
 
 export function MyNavBar() {
-    return (
-        <nav>
-            <div className="container mx-auto px-5 py-2 flex justify-between items-center">
-                <Link className="font-bold lg:text-xl" href="/">Doomometer</Link>
-                <div className="hidden md:block lg:block">
-                    <ul className="inline-flex">
-                        <li><Link className="px-4 hover:text-gray-600" href={"/"}>Home</Link></li>
-                        <li><Link className="px-4 hover:text-gray-600" href={"./about"}>About</Link></li>
-                        <li><Link className="px-4 hover:text-gray-600" href={"#"}>Contact</Link></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>)
+  return (
+    <nav className="nav-glass sticky top-0 z-50 w-full">
+      <div className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2 font-doom text-sm font-bold tracking-widest uppercase" style={{ color: 'var(--doom-red)' }}>
+          <span className="text-xl">☠️</span>
+          <span>Doom-O-Meter</span>
+        </Link>
+        <div className="flex items-center gap-6">
+          <Link href="/" className="text-sm font-medium transition-colors hover:text-white" style={{ color: 'rgba(255,255,255,0.5)' }}>
+            Dashboard
+          </Link>
+          <Link href="/about" className="text-sm font-medium transition-colors hover:text-white" style={{ color: 'rgba(255,255,255,0.5)' }}>
+            About
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
 }

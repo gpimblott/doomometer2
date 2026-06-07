@@ -1,12 +1,220 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
 
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* ─── Doom Color System ────────────────────────────────────────────────── */
 :root {
-
+  --doom-bg:        #08080d;
+  --doom-bg-2:      #0f0f18;
+  --doom-surface:   rgba(255, 255, 255, 0.04);
+  --doom-border:    rgba(255, 255, 255, 0.08);
+  --doom-red:       #ff2d55;
+  --doom-red-glow:  rgba(255, 45, 85, 0.35);
+  --doom-amber:     #ff9f0a;
+  --doom-amber-glow:rgba(255, 159, 10, 0.35);
+  --doom-green:     #30d158;
+  --doom-green-glow:rgba(48, 209, 88, 0.35);
+  --doom-blue:      #0a84ff;
+  --doom-text:      #f5f5f7;
+  --doom-muted:     #8e8e93;
+  --doom-subtle:    rgba(255, 255, 255, 0.12);
+  --font-doom:      'Orbitron', monospace;
+  --font-body:      'Inter', sans-serif;
 }
 
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background-color: var(--doom-bg);
+  color: var(--doom-text);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
 
 body {
-    @apply bg-gray-700
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 20% 0%, rgba(255, 45, 85, 0.07) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 100%, rgba(10, 132, 255, 0.07) 0%, transparent 50%),
+              var(--doom-bg);
+  overflow-x: hidden;
+}
+
+/* Subtle scanline overlay for atmosphere */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.03) 3px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+.font-doom { font-family: var(--font-doom); }
+
+/* ─── Glassmorphism Cards ────────────────────────────────────────────────── */
+.glass {
+  background: var(--doom-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--doom-border);
+  border-radius: 16px;
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+}
+
+/* ─── Severity Glows ─────────────────────────────────────────────────────── */
+.glow-red {
+  box-shadow: 0 0 0 1px rgba(255, 45, 85, 0.4),
+              0 0 24px rgba(255, 45, 85, 0.2),
+              inset 0 0 24px rgba(255, 45, 85, 0.04);
+}
+.glow-amber {
+  box-shadow: 0 0 0 1px rgba(255, 159, 10, 0.4),
+              0 0 24px rgba(255, 159, 10, 0.2),
+              inset 0 0 24px rgba(255, 159, 10, 0.04);
+}
+.glow-green {
+  box-shadow: 0 0 0 1px rgba(48, 209, 88, 0.4),
+              0 0 24px rgba(48, 209, 88, 0.2),
+              inset 0 0 24px rgba(48, 209, 88, 0.04);
+}
+.glow-blue {
+  box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.4),
+              0 0 24px rgba(10, 132, 255, 0.2),
+              inset 0 0 24px rgba(10, 132, 255, 0.04);
+}
+
+/* ─── Doom Gauge ─────────────────────────────────────────────────────────── */
+.doom-gauge-needle {
+  transform-origin: bottom center;
+  transition: transform 1.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.doom-score-text {
+  font-family: var(--font-doom);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* ─── Stat Cards ─────────────────────────────────────────────────────────── */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 16px 16px 0 0;
+}
+
+.stat-card.severity-red::before    { background: linear-gradient(90deg, var(--doom-red), transparent); }
+.stat-card.severity-amber::before  { background: linear-gradient(90deg, var(--doom-amber), transparent); }
+.stat-card.severity-green::before  { background: linear-gradient(90deg, var(--doom-green), transparent); }
+.stat-card.severity-blue::before   { background: linear-gradient(90deg, var(--doom-blue), transparent); }
+
+.stat-card-count {
+  font-family: var(--font-doom);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ─── Status Badge ───────────────────────────────────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-doom);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid;
+}
+
+.status-badge.safe   { color: var(--doom-green); border-color: rgba(48, 209, 88, 0.4); background: rgba(48, 209, 88, 0.1); }
+.status-badge.elevated { color: var(--doom-amber); border-color: rgba(255, 159, 10, 0.4); background: rgba(255, 159, 10, 0.1); }
+.status-badge.danger { color: var(--doom-amber); border-color: rgba(255, 159, 10, 0.5); background: rgba(255, 159, 10, 0.12); }
+.status-badge.doomed { color: var(--doom-red); border-color: rgba(255, 45, 85, 0.5); background: rgba(255, 45, 85, 0.12); }
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ticker {
+  0%, 100% { opacity: 1; }
+  49%       { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.animate-pulse-slow  { animation: pulse-slow 2.5s ease-in-out infinite; }
+.animate-fade-up     { animation: fade-up 0.6s ease-out both; }
+.animate-ticker      { animation: ticker 1s step-end infinite; }
+.animate-float       { animation: float 4s ease-in-out infinite; }
+
+/* ─── Doomsday Clock ─────────────────────────────────────────────────────── */
+.doomsday-clock {
+  font-family: var(--font-doom);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Navigation ─────────────────────────────────────────────────────────── */
+.nav-glass {
+  background: rgba(8, 8, 13, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--doom-border);
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+.hero-title {
+  font-family: var(--font-doom);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 0%, #ff2d55 60%, #ff9f0a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-glow {
+  text-shadow: 0 0 80px rgba(255, 45, 85, 0.5);
 }

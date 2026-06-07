@@ -1,48 +1,18 @@
-import type {NextApiRequest, NextApiResponse} from 'next'
+import type { NextApiRequest, NextApiResponse } from 'next';
 
-/**
- * Data object returned from USGS
- */
-interface USGSResponse {
-    count: number
-    maxAllowed: number
-}
+interface USGSResponse { count: number }
 
-
-/**
- * Get the number of earthquakes in last X days
- * @param req
- * @param res
- * @return JSON object containing number of earthquakes in last 7 days
- */
+/** Debug endpoint: raw earthquake count from USGS */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-    const numDays = 7;
-    const url = 'https://earthquake.usgs.gov/fdsnws/event/1/count';
-    const params = {
-        format: 'geojson',
-        starttime: new Date(Date.now() - ((24 * 60 * 60 * 1000) * numDays)).toISOString(),
-        endtime: new Date().toISOString(),
-    };
-
-
-    const queryParams = new URLSearchParams(params);
-
-    try {
-        // Retrieve the earthquake count from the API
-        const response = await fetch(`${url}?${queryParams}`);
-        if (!response.ok) {
-            throw new Error('Failed to fetch earthquake count');
-        }
-        const data: USGSResponse = await response.json();
-
-        const quakeResponse: StatsItem = {
-            count: data.count,
-            days: numDays,
-            direction:0
-        }
-
-        res.status(200).json(quakeResponse);
-    } catch (error) {
-        res.status(500).json({message: 'Failed to fetch earthquake count'});
-    }
+  const numDays = 7;
+  const starttime = new Date(Date.now() - numDays * 86400000).toISOString();
+  const params = new URLSearchParams({ format: 'geojson', starttime, endtime: new Date().toISOString() });
+  try {
+    const response = await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/count?${params}`);
+    if (!response.ok) throw new Error('USGS failed');
+    const data: USGSResponse = await response.json();
+    res.status(200).json({ count: data.count, days: numDays });
+  } catch {
+    res.status(500).json({ message: 'Failed to fetch earthquake count' });
+  }
 }

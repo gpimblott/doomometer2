@@ -1,20 +1,32 @@
-import Image from 'next/image'
-
 export function MyPageBanner() {
-    return (<div
-        className="py-6 flex flex-row space-x-4 px-10 bg-gray-800">
-        <div className={"shrink-0"}>
-            <Image src={"/doomometer-logo2.png"}
-                   alt={"Doomometer logo"}
-                   width={125} height={125}/>
-        </div>
-        <div className="flex flex-col justify-center">
-            <h2 className="text-4xl font-bold mb-2 text-white">
-                Doom-o-meter
-            </h2>
-            <h3 className="text-2xl mb-8 text-gray-200">
-                Doomed or not Doomed - that is the question?
-            </h3>
-        </div>
-    </div>)
+  return (
+    <header className="relative overflow-hidden py-16 px-6 text-center">
+      {/* Radial glow behind title */}
+      <div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        aria-hidden="true"
+      >
+        <div
+          style={{
+            width: '600px',
+            height: '300px',
+            background: 'radial-gradient(ellipse, rgba(255,45,85,0.12) 0%, transparent 70%)',
+            filter: 'blur(40px)',
+          }}
+        />
+      </div>
+
+      <div className="relative z-10">
+        <h1 className="hero-title text-5xl sm:text-6xl md:text-7xl mb-4">
+          Doom-O-Meter
+        </h1>
+        <p className="text-lg sm:text-xl font-light" style={{ color: 'rgba(255,255,255,0.5)' }}>
+          Doomed or not doomed — that is the question.
+        </p>
+        <p className="mt-2 text-sm" style={{ color: 'rgba(255,255,255,0.25)' }}>
+          Tracking Earth&apos;s vital signs so you don&apos;t have to. Not very scientific.
+        </p>
+      </div>
+    </header>
+  );
 }
